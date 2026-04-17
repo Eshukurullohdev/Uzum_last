@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .container {
+        max-width: 1300px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .active {
+        display: none;
+    }
+
+    .show_div {
+        position: absolute;
+        z-index: 10;
+    }
+</style>
+
+<body>
+    <div class=" h-[32px] bg-[#F0F2F5] ">
+        <div class="container  px-5 py-3 flex items-center justify-between">
+
+            <div class="flex items-center gap-6 text-[15px] relative top-[-5px]">
+                <a href="{% url 'location' %}">
+                    <div class="flex items-center gap-1.5 cursor-pointer font-medium">
+                        <i class="fa-solid fa-location-dot text-gray-600"></i>
+                        <span>Toshkent</span>
+                        <i class="fa-solid fa-chevron-down text-xs"></i>
+                    </div>
+                </a>
+                <a href="{% url 'topshirish' %}">
+                    <div class="cursor-pointer">
+                        Topshirish punktlari
+                    </div>
+                </a>
+            </div>
+            <div class="flex items-center gap-6 text-[15px] relative top-[-5px]">
+                <a href="{% url 'satuvchi' %}" class="text-violet-600">
+                    Sotuvchi bo‘lish
+                </a>
+                <a href="{% url 'topshirish' %}" class="text-violet-600">
+                    Topshirish punktini ochish
+                </a>
+                <a href="{% url 'savol' %}" class="text-grey-600">
+                    Savol-javob
+                </a>
+                <a href="{% url 'buyurtmalar' %}" class="text-grey-600 ">
+                    Buyurtmalarim
+                </a>
+
+                <div class="flex items-center gap-2 cursor-pointer">
+                    <img src="/main/static/img/Skrinshot 2026-02-03 204335.png" class="w-[18px] h-[12px] rounded-sm"
+                        alt="uz">
+                    <span>O‘zbekcha</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="">
+        <div class="max-w-[1300px] mx-auto px-5 py-4 flex items-center gap-6 ">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <a href="{% url 'home' %}">
+                    <div class="relative left-[10px]">
+                        <span class="text-xl font-bold text-violet-600">uzum market</span>
+                    </div>
+                </a>
+
+            </div>
+            <button
+                class="katalogs flex items-center gap-2 bg-violet-100 text-violet-700 px-4 py-2 rounded-lg font-medium relative left-[15px]">
+                <i class="fa-solid fa-bars"></i>
+                Katalog
+            </button>
+            <div class="flex flex-1">
+                <input type="text" placeholder="Mahsulotlar va turkumlar izlash"
+                    class="w-[506px] h-[40px] border border-gray-300 rounded-l-lg px-4 py-2 outline-none focus:border-violet-500">
+                <button class="px-4 border border-l-0 border-gray-300 rounded-r-lg bg-gray-100">
+                    <i class="fa-solid fa-magnifying-glass text-gray-600"></i>
+                </button>
+            </div>
+            {% if request.user.is_authenticated %}
+            <div class="pr-[20px] flex  items-center gap-[20px]">
+                <h1 class="text-black text-[20px]">{{ request.user.username }}</h1>
+                <a href="{% url 'logout' %}"><i class="fa-solid fa-arrow-right-from-bracket text-[20px]"
+                        style="color: rgb(48, 72, 54);"></i></a>
+            </div>
+            {% else %}
+            <div class="flex items-center gap-6 text-[15px]">
+                <a href="{% url 'register' %}">
+                    <div class="flex items-center gap-2 cursor-pointer relative right-[50px]">
+                        <i class="fa-regular fa-user text-lg"></i>
+                        <span>Kirish</span>
+                    </div>
+                </a>
+                {% endif %}
+
+
+                <div class="flex items-center gap-2 cursor-pointer relative right-[30px]">
+                    <i class="fa-regular fa-heart text-lg"></i>
+                    <span>Saralangan</span>
+                </div>
+
+                <div class="flex items-center gap-2 cursor-pointer relative right-[30px]">
+                    <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    <span>Savat</span>
+                </div>
+
+            </div>
+        </div>
+        <div class="container show_div">
+            <div class="container">
+
+                <!-- <div class="flex w-full max-w-[1200px] mx-auto mt-10 bg-white shadow rounded-xl overflow-hidden ml-[150px]">
+    
+      
+      <div class="w-[260px] border-r">
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Hafta tovarlari</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Bahorgi kolleksiya</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Sizning go'zalligingiz</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Xobbi va ijod</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Smartfonlari</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Ramazon oyi</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Mebel</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Turizm, baliq ovi va ovchilik</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Elektronika</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Maishiy texnika</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Kiyim</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Poyabzallar</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 bg-gray-200 font-semibold cursor-pointer">
+          <span>Aksessuarlar</span>
+          <span>›</span>
+        </div>
+    
+        <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-100 cursor-pointer">
+          <span>Go'zallik va parvarish</span>
+          <span>›</span>
+        </div>
+    
+      </div>
+      <div class="flex-1 p-8 grid grid-cols-3 gap-10 text-sm">
+    
+        <div>
+          <h3 class="font-semibold text-lg mb-3">Ayollar aksessuarlari</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Bijuteriyalar</li>
+            <li>Sumkalar va ryukzaklar</li>
+            <li>Soch uchun aksessuarlar</li>
+            <li>Ko'zoynak</li>
+            <li class="text-gray-500">Yana 10</li>
+          </ul>
+    
+          <h3 class="font-semibold text-lg mt-6 mb-3">Sayohat uchun aksessuarlar</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Yo'l sumkalari</li>
+            <li>Uyqu uchun tovarlar</li>
+            <li>Chamadonlar</li>
+            <li>Sayohat uchun organayzerlar</li>
+            <li class="text-gray-500">Yana 2</li>
+          </ul>
+    
+          <h3 class="font-semibold text-lg mt-6 mb-3">Tog' chang'i sport aksessuarlari</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Balaklavalar</li>
+            <li>Qo'lqoplar va varejkalar</li>
+            <li>Qalpoqlar</li>
+            <li>Snudlar</li>
+          </ul>
+        </div>
+    
+        <div>
+          <h3 class="font-semibold text-lg mb-3">Erkaklar aksessuarlari</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Ko'zoynak</li>
+            <li>Soatlar va qayishlar</li><li>Sumkalar va ryukzaklar</li>
+            <li>Bijuteriyalar</li>
+            <li class="text-gray-500">Yana 9</li>
+          </ul>
+    
+          <h3 class="font-semibold text-lg mt-6 mb-3">Diniy aksessuarlar</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Joynamozlar</li>
+            <li>Tasbehlar</li>
+            <li>Hijob va tyurbanlar</li>
+            <li>Diniy to'plamlar</li>
+            <li class="text-gray-500">Yana 2</li>
+          </ul>
+        </div>
+    
+        <div>
+          <h3 class="font-semibold text-lg mb-3">Qizlar uchun aksessuarlar</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Soch uchun aksessuarlar</li>
+            <li>Bijuteriyalar</li>
+            <li>Sumkalar va ryukzaklar</li>
+            <li>Bosh kiyimlar</li>
+            <li class="text-gray-500">Yana 8</li>
+          </ul>
+    
+          <h3 class="font-semibold text-lg mt-6 mb-3">O'g'il bolalar uchun aksessuarlar</h3>
+          <ul class="space-y-2 text-gray-600">
+            <li>Sumkalar va ryukzaklar</li>
+            <li>Bijuteriyalar</li>
+            <li>Bosh kiyimlar</li>
+            <li>Ko'zoynaklar</li>
+            <li class="text-gray-500">Yana 7</li>
+          </ul>
+        </div>
+    
+      </div>
+    
+    </div> -->
+            </div>
+        </div>
+    </div>
+    <div class="container bg-white">
+        <div class="  flex items-center gap-6 text-[14px] text-gray-700">
+            <a href="{% url 'filtered' %}?turi=Hafta Tovarlari">
+                <div class="flex items-center gap-2 font-semibold cursor-pointer text-black">
+                    <img class="w-[24px] h-[24px] bg-cover bg-no-repeat"
+                        src="https://static.uzum.uz/baner/tovarnednew1612.png" alt="">
+                    <span>Hafta tovarlari</span>
+                </div>
+            </a>
+
+
+
+
+
+            <div class="flex items-center gap-2 cursor-pointer hover:text-black">
+                <img class="w-[24px] h-[24px] bg-cover bg-no-repeat" src="https://static.uzum.uz/banners/feshn202.png"
+                    alt="">
+                <span>Qishki kolleksiya</span>
+            </div>
+
+
+            <div class="flex items-center gap-2 cursor-pointer hover:text-black">
+                <img class="w-[24px] h-[24px] bg-cover bg-no-repeat"
+                    src="https://static.uzum.uz/baner/krasotanew1812.png" alt="">
+                <span>Sizning go‘zalligingiz</span>
+            </div>
+
+            <div class="flex items-center gap-2 cursor-pointer hover:text-black">
+                <img class="w-[24px] h-[24px] bg-cover bg-no-repeat" src="https://static.uzum.uz/baner/hobbi2110.png"
+                    alt="">
+                <span>Xobbi va ijod</span>
+            </div>
+            <a href="{% url 'filtered' %}?turi=Smartfonlar">
+
+                <div class="flex items-center gap-2 cursor-pointer hover:text-black">
+                    <img class="w-[24px] h-[24px] bg-cover bg-no-repeat"
+                        src="https://static.uzum.uz/baner/smart2010.png" alt="">
+                    <span>Smartfonlar</span>
+                </div>
+            </a>
+
+            <div class="cursor-pointer hover:text-black">
+                Turizm, baliq ovi va ovchilik
+            </div>
+            <a href="{% url 'filtered' %}?turi=Elektronika">
+
+                <div class="cursor-pointer hover:text-black">
+                    Elektronika
+                </div>
+            </a>
+
+            <div class="cursor-pointer hover:text-black">
+                Maishiy texnika
+            </div>
+
+            <div class="cursor-pointer hover:text-black">
+                Kiyim
+            </div>
+
+            <div class="katalogs flex items-center gap-1 cursor-pointer hover:text-black">
+                <span class="katalogss">Yana aa</span>
+                <i class="fa-solid fa-chevron-down text-[10px] mt-[2px]"></i>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const katalogs = document.querySelector(".katalogs");
+        const katalogss = document.querySelector(".katalogss");
+        const show_div = document.querySelector(".show_div");
+        katalogs.addEventListener("click", () => {
+            show_div.classList.toggle("active");
+        });
+        katalogss.addEventListener("click", () => {
+            show_div.classList.toggle("active");
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="bg-gray-100 w-[1500px] h-[1000px] ">
+    <div class=" bg-white w-[664px] h-[700px] rounded-xl absolute ml-[370px] mt-[50px]">
+        <div>
+            <div class="flex mt-6">
+                <h2 class="text-2xl font-semibold ml-[40px] ">Shaharni tanlang</h2>
+
+                <a href="{% url 'home' %}" class="ml-[360px] bg-gray-300 rounded-full w-8 h-8 ">
+                    <i class="fa-solid fa-xmark ml-1.5 mt-2"></i>
+                </a>
+            </div>
+            
+            <div class="mt-[20px] ml-[40px] w-[600px] h-[50px] rounded-2xl bg-[#EDEFF2] ">
+                <i class="fa-solid fa-magnifying-glass text-gray-600 ml-[30px] mt-4"></i>
+                <input class=" text-[20px] bg-[#EDEFF2] ml-2 " style="outline: none;" type="text" placeholder="Shaharlarni topish">
+            </div>
+
+            <div class="ml-[40px] text-[17px] font-[250px] mt-2 ">
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Andijon
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[500px]"></i></div>
+                <hr>
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Toshkent
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[490px]"></i></div>
+                <hr>
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Namangan
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[470px]"></i></div>
+                <hr>
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Farg'ona
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[490px]"></i></div>
+                <hr>
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Xiva
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[525px]"></i></div>
+                <hr>
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Samarqand
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[470px]"></i></div>
+                <hr>
+                <div class="py-3 text-gray-700 hover:bg-[#EDEFF2] w-[590px] flex">Buxoro
+                    <i class="fa-solid fa-chevron-right text-gray-500 ml-[500px]"></i></div>
+                    <hr>
+            </div>
+
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

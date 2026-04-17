@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex items-center justify-center ">
+    <div>
+        <h1 class="w-[700px] h-[60px] bg-red-600 text-white mt-[10px] rounded-[10px] p-[10px] text-[22px]">Siz Tizimdan Muvafaqiyatli chiqib ketidingiz </h1>
+        <div class="flex items-center justify-center gap-[10px]">
+            <a class="w-[230px] h-[40px] bg-green-600  rounded-[10px] p-[10px] mt-[20px] inline-block text-white" href="{% url 'register' %}">Register</a> <br>
+            <a class="w-[230px] h-[40px] bg-green-600  rounded-[10px] p-[10px] mt-[20px] inline-block text-white" href="{% url 'login' %}">Login</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div  class="bg-gray-200 flex items-center justify-center h-screen">
+
+    <div class="w-[480px] h-[290px]  bg-white rounded-2xl shadow-lg p-[32px] relative">
+    
+      <button class="absolute top-5 right-5 w-8 h-8 flex items-center justify-center bg-gray-100 rounded-full text-gray-500">
+        ✕
+      </button>
+    
+      <h2 class="pr-[5px] pt-[8px] font-semibold mb-4">
+        Biz bilan bog‘lanish
+      </h2>
+    
+      <p class=" text-[12px] pr-[8px] mb-[20px] leading-relaxed">
+        Mutaxassislarimizga sizga qulay ijtimoiy tarmoq chati yoki <br>
+        telefon orqali savol bering:
+      </p>
+    
+      <div class="flex items-center gap-4 mb-[20px]">
+    
+        <div class=" rounded-xl flex items-center justify-center">
+         <i class=" text-[44px] text-blue-500 fa-brands fa-telegram"></i>
+        </div>
+    
+        <div>
+          <p class="font-semibold text-[12px]">Telegram</p>
+          <p class="text-gray-500 text-[12px]">@Uzum_Support_Bot</p>
+        </div>
+    
+      </div>
+    
+      <p class="text-gray-600 text-[12px]">
+        Qo‘llab-quvvatlash xizmatining email manzili:
+      </p>
+    
+      <a href="#" class="text-blue-600 font-medium text-[12px]">
+        support@uzum.com
+      </a>
+    
+    </div>
+</div>
+{% endblock %}

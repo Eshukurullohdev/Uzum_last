@@ -1,0 +1,248 @@
+{% extends "base.html" %} {% load static %} {% block content %}
+<link rel="stylesheet" href="{% static 'css/main.css' %}" />
+<div
+  id="stickyNav"
+  class="fixed top-0 left-0 w-full bg-white shadow-md z-50 opacity-0 -translate-y-6 transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto p-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <img
+        src="{{ mahsulotlar.rasm.url }}"
+        class="w-16 h-16 object-cover rounded-lg border"
+      />
+
+      <div>
+        <h2 class="text-lg font-semibold text-gray-800">
+          {{ mahsulotlar.tavsifi|truncatechars:40 }}
+        </h2>
+
+        <div class="text-sm text-gray-500">
+          ⭐️ 4.9 • 6034 sharh • 27000+ buyurtma
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-6">
+      <div>
+        <p class="text-2xl font-bold text-[#7000FF]">
+          {{ mahsulotlar.chegirma }} so'm
+        </p>
+        <p class="text-sm text-gray-400 line-through">
+          {{ mahsulotlar.narxi }} so'm
+        </p>
+      </div>
+
+      <button
+        class="bg-[#7000FF] text-white px-8 py-2 rounded-xl hover:bg-purple-800"
+      >
+        Savatga qo‘shish
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="container px-4 mt-6">
+  <div class="flex  gap-[20px]">
+    <div class="">
+      <div class="w-[630px]">
+        <h1 class="font-semibold text-[24px]">{{ mahsulotlar.tavsifi }}</h1>
+      </div>
+
+      <div class="flex items-center gap-[10px] mt-[40px]">
+        <img
+          class="w-[319px] h-[440px] rounded-[10px] object-cover"
+          src="{{ mahsulotlar.rasm.url }}"
+          alt=""
+        />
+
+        {% if mahsulotlar.ikkinchi_rasm %}
+        <img
+          class="w-[319px] h-[440px] rounded-[10px]"
+          src="{{ mahsulotlar.ikkinchi_rasm.url }}"
+          alt=""
+        />
+        {% endif %}
+      </div>
+      <div class="wrapper_info mt-[40px]">
+        <div class="flex">
+            <li class="ml-[25px] w-[485px]">Zichlik: 80 g/m2</li>
+            <li class="ml-[25px]">Format: A4, 21 * 29.7 sm</li>
+        </div>
+        <div class="flex mt-[10px]">
+            <li class="ml-[25px] w-[485px]">Chop etish turi: suvda eruvchan siyoh, lazer, pigmentli siyoh</li>
+            <li class="ml-[25px]">Format: A4, 21 * 29.7 sm</li>
+        </div>
+        <button
+            class=" pl-3 pr-3 pt-2 pb-2  w-[183px] font-bold bg-black text-[17px] text-white rounded-full mt-4 hover:text-[22px] hover:w-[230px]"
+            type="submit">Mahsulot tavsifi</button>
+        <div class="svetacopy  mt-[20px]">
+            <p>SvetoСopy qog'ozi kundalik ofis ishlari uchun mo'ljallangan. Barcha toifadagi nusxa ko'chirish va
+                printerlar uchun javob beradi.</p>
+            <p>SvetoСopy "Ofis qog'ozi" toifasidagi 1-raqamli brend bo'lib, ofis qog'ozining har ikkinchi iste'molchisi
+                brend haqidagi bilimlari haqida so'ralganda, birinchi navbatda SvetoСopy * deb nom beradi.
+                “International Paper” ishlab chiqaruvchisi o‘z sohasida dunyoning yetakchi yetakchilaridan biri
+                hisoblanadi. Brend 1996 yilda bozorda paydo bo'lgan va SvetoСopy Rossiyada ishlab chiqarilgan va chet
+                eldan keltirilmagan birinchi ofis qog'ozi bo'ldi.</p>
+            <p>SvetoСopy Classic qog'ozi 20 yildan ortiq vaqt davomida ish va hayotni yaxshilaydi va optimal qattiqlik
+                va qalinlik bilan ajralib turadi. Funktsiyalar to'plami va ishlash muddatidan qat'i nazar, har qanday
+                printer va nusxa ko'chirish mashinasi uchun ideal.</p>
+            <p>Kerakli qat'iylik printerda qog'oz tiqilib qolishining oldini olishga imkon beradi va optimal namlik
+                varaqning burishishini oldini oladi. Yuqori shaffoflik matnni yaxshi o'qishni ta'minlaydi. Har qanday
+                formatdagi SvetoСopy (A4 va A3) "C" sifat toifasiga kiradi. Ushbu turdagi qog'oz juda yaxshi variant
+                bo'lib, turli ofis jihozlarida foydalanish uchun mos keladi. Tejamkorlik sizga hujjatlarni istalgan
+                hajmda nusxalash va chop etish imkonini beradi.</p>
+        </div>
+        <img src="https://images.uzum.uz/crokgvchug2lhico3bn0/original.jpg" alt="">
+    </div>
+    </div>
+
+    <div>
+      <section class="">
+        <div class="text-[20px] mb-5">
+          Цвет: <span class="font-bold">{{ mahsulotlar.rangi }}</span>
+        </div>
+
+        <div class="flex gap-5 mb-8">
+          <div
+            class="w-[120px] h-[160px] bg-white rounded-xl shadow-md flex items-center justify-center overflow-hidden"
+          >
+            <img
+              src="https://images.uzum.uz/d55p53bs2tab83s82rag/t_product_240_high.jpg"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="text-[18px] mb-5">
+          Stol uzunligi: <span class="font-bold">120sm</span>
+        </div>
+
+        <div class="flex gap-5 mb-5">
+          <button
+            class="px-6 py-3 rounded-[14px] border-2 border-black bg-white hover:bg-gray-50"
+          >
+            120sm
+          </button>
+
+          <button
+            class="px-6 py-3 rounded-[14px] border-2 border-black bg-white hover:bg-gray-50"
+          >
+            140sm
+          </button>
+        </div>
+      </section>
+      <div
+        id="buyBox"
+        class="w-[484px] h-[385px] p-[10px] border rounded-[5px]"
+      >
+        <div class="w-[420px] bg-white rounded-2xl p-4 space-y-4 shadow">
+          <div
+            class="bg-gradient-to-r from-purple-700 to-purple-500 text-white rounded-xl px-4 py-3 flex justify-between items-center"
+          >
+            <span class="font-semibold">Foydali fevral</span>
+            <span class="bg-white/20 text-xs px-3 py-1 rounded-full"
+              >⏱️ 3 KUN QOLDI</span
+            >
+          </div>
+
+          <div>
+            <span class="bg-pink-500 text-white text-xs px-2 py-1 rounded">
+              ARZON NARX KAFOLATI
+            </span>
+
+            <h1 class="text-3xl font-bold text-purple-600 mt-2">
+              {{ mahsulotlar.chegirma }} so'm
+            </h1>
+
+            <p class="text-gray-500">
+              Uzum kartasiz Uzum {{ mahsulotlar.narxi }} so'm
+              <span class="line-through text-gray-400">209 990</span>
+            </p>
+          </div>
+        </div><div class="p-[12px] rounded-2xl w-96 space-y-4">
+          <button class="w-[343px] h-[56px] rounded-xl text-white bg-[#7000ff]">
+            <div>Savatga qo‘shish</div>
+            <div class="text-sm opacity-90">Ertaga yetkazib beramiz</div>
+          </button>
+
+          <div class="space-y-2 text-sm">
+            <div class="flex gap-2">
+              <span>{{ mahsulotlar.soni }} dona xarid qilish mumkin</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <img
+                class="w-[32px]"
+                src="https://static.uzum.uz/market/product-action/badge_bought.png"
+              />
+
+              <span>Bu haftada 62 kishi sotib oldi</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mini w-[385px] border-2 mt-[20px] border-gray-300 rounded-lg p-4">
+        <h1 class="text-xl font-bold mb-4">Ertaga yetkazib beramiz</h1>
+        <p class="text-gray-600">Topshirish punktiga yoki kuryer orqali</p>
+    </div>
+    <div class="main w-[385px] border-2 border-gray-300 rounded-lg p-4 mt-4">
+        <span class="leading-[1px]">
+            <h2 class="text-[14px] font-semibold">Qulay usulda xavfsiz toʻlov</h2>
+            <p class="text-gray-600 text-sm mt-2">Karta orqali, naqd pulda yoki boʻlib toʻlang</p>
+        </span>
+
+        <div class="kartalar border-b border-gray-400 mt-3 pb-3">
+            <h2 class="text-[14px] font-semibold">Karta usullari</h2>
+            <img class="mt-2" src="https://images.uzum.uz/crokgvchug2lhico3bn0/uzum_pay.png" alt="">
+        </div>
+
+        <div class="Qaytarish oson va tez">
+            <span class="leading-[12px]">
+                <h2 class=" text-[13px] font-semibold mt-4">Qaytarish oson va tez</h2>
+                <span class="text-[12px] text-gray-500 mt-2 block w-[310px]">Tovarlarni 10 kun ichida qabul qilamiz va
+                    darhol pulini qaytaramiz. <a class=" text-blue-500 hover:underline" href="#">Batafsil</a>
+                </span>
+            </span>
+        </div>
+    </div>
+    <div class="world w-[385px] border-2 border-gray-400 rounded-lg p-4">
+        <div class="flex">
+            <div class="img">
+                <img class="w-[57px] h-[57px] rounded-[9px]"
+                    src="https://images.uzum.uz/ccvso7v0tgqvlm57tbdg/shop_avatar_56_low.jpg" alt="">
+            </div>
+            <div class="info ml-4">
+                <div>
+                    <h2 class=" text-[15px] font-bold mt-1">
+                        World of stationery
+                    </h2>
+                    <span class="text-[12px] flex font-semibold">
+                        ⭐️ 4.9 <p class="ml-[5px] text-gray-500">63990 Baxo</p>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <button class=" p-4 w-[343px] bg-gray-300 text-black rounded-md mt-4 hover:bg-gray-400" type="submit">Do'konga
+            o'tish</button>
+    </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const stickyNav = document.getElementById("stickyNav");
+    const buyBox = document.getElementById("buyBox");
+
+    window.addEventListener("scroll", function () {
+      const buyPosition = buyBox.getBoundingClientRect().top;
+
+      if (buyPosition <= 0) {
+        stickyNav.classList.remove("opacity-0", "-translate-y-6");
+      } else {
+        stickyNav.classList.add("opacity-0", "-translate-y-6");
+      }
+    });
+  });
+</script>
+
+{% endblock %}
